@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SU-57 Wardrobe Command</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090c10;--p:#10161d;--l:#243040;--c:#5ee0ff;--a:#ffb000;--t:#d6e2ee;--m:#7d8da0;--r:#ff5c5c;--g:#4dff9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0 auto;max-width:980px;padding:10px;color:var(--t);font:600 16px Rajdhani,system-ui,sans-serif;background:var(--bg) linear-gradient(rgba(94,224,255,.04) 1px,transparent 1px) 0 0/100% 28px;min-height:100vh}
+h3{font-family:Orbitron,sans-serif;font-size:15px;margin:4px 0 8px;color:var(--c);letter-spacing:1px}
+.hd{display:flex;align-items:center;gap:12px;padding:6px 4px 10px;border-bottom:1px solid var(--c)}.hd svg{width:64px;color:var(--c);flex:none}
+.ttl{font:800 clamp(14px,4vw,20px) Orbitron,sans-serif;letter-spacing:2px}.ttl small{display:block;font:500 11px Rajdhani;color:var(--a);letter-spacing:3px}
+.hud{margin-left:auto;text-align:right;font:500 12px Orbitron,sans-serif;color:var(--g)}.hud b{color:var(--a)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tab,.chip,.b{font:600 13px Orbitron,sans-serif;letter-spacing:1px;color:var(--c);background:transparent;border:1px solid var(--c);padding:9px 12px;cursor:pointer;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));display:inline-block}
+.tab.on,.chip.on{background:var(--c);color:#06121a}.chip{font-size:11px;padding:6px 9px;border-color:var(--l);color:var(--m)}.chip.on{border-color:var(--c)}
+.b.pri{border-color:var(--a);color:var(--a)}.b.dng{border-color:var(--r);color:var(--r)}.b:disabled{opacity:.5}
+.pn{background:var(--p);border:1px solid var(--l);padding:14px;margin:10px 0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sb{justify-content:space-between}.m{color:var(--m)}.chips{display:flex;gap:6px;flex-wrap:wrap}
+input,select{background:#0a0f14;color:var(--t);border:1px solid var(--l);padding:9px;font:600 16px Rajdhani;width:100%;border-radius:0}
+.fl{display:block;font-size:13px;color:var(--m);margin:6px 0}.fl input,.fl select{margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:10px}
+.card{position:relative;background:var(--p);border:1px solid var(--l);cursor:pointer;padding:4px}.card:hover{border-color:var(--c)}
+.im{aspect-ratio:1;background:repeating-conic-gradient(#141c25 0 25%,#0d131a 0 50%) 0 0/16px 16px;display:grid}.im img,.th img{width:100%;height:100%;object-fit:contain}
+.nm{font-size:13px;line-height:1.1;padding:4px 2px;height:30px;overflow:hidden}.bd{position:absolute;top:6px;right:6px;background:var(--a);color:#111;font:700 10px Orbitron;padding:2px 5px}
+.ov{position:fixed;inset:0;background:rgba(3,6,9,.85);display:grid;place-items:center;z-index:9;overflow:auto;padding:12px}.md{width:min(440px,100%)}.big{width:100%;max-height:300px;object-fit:contain;background:#0a0f14}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.c{text-align:center}.hd2{font-family:Orbitron;font-size:14px}
+.day{position:relative;aspect-ratio:1;background:#0a0f14;border:1px solid var(--l);color:var(--t);font:600 15px Orbitron}.day.on{border-color:var(--a);color:var(--a)}.day.td{box-shadow:inset 0 0 0 1px var(--c)}.day i{position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2px;background:var(--g);border-radius:50%}
+.sc{font:800 18px Orbitron;color:var(--a)}.bar{height:4px;background:var(--l);margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--a))}
+.ths{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.th{width:64px;text-align:center}.th img{height:64px;background:#0a0f14}.th small{font-size:10px;color:var(--m)}
+.chat{max-height:55vh;overflow:auto;min-height:120px}.msg{margin:8px 0;padding:8px 10px;white-space:pre-wrap;border-left:2px solid var(--c)}.msg.user{border-color:var(--a);background:#0a0f14}
+.vd{font:800 26px Orbitron}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--a);color:#111;padding:10px 16px;z-index:20;max-width:90%}
+ul{padding-left:18px;margin:6px 0}canvas{max-width:48%;height:auto;background:#0a0f14}small.f{display:block;text-align:center;color:var(--m);padding:14px;font-size:12px}
+</style></head><body>
+<div class="hd"><svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M60 2 66 20 72 26 112 44v6L82 46l-4 10-12-2-6 4-6-4-12 2-4-10L8 50v-6l40-18 6-6Z"/></svg>
+<div class="ttl">SU-57 // WARDROBE<small>PRIVATE COMMAND CENTRE</small></div><div class="hud">ITEMS <b id="cnt">0</b>/200<br><span style="cursor:pointer;color:var(--c)" id="pf">◉ PROFILE</span> <span style="cursor:pointer;color:var(--a)" id="bk">⇅ BACKUP</span></div></div>
+<div class="tabs" id="tabs"></div><div id="app"></div><small class="f">Private · stored only in this browser on this device</small>
+<script>
+const CATS=['hoodies','shirts','jackets','pants','jeans','shoes','belts','eye glasses'];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TD=ymd(new Date()),YM=TD.slice(0,7),$=s=>document.querySelector(s);
+const S={items:[],prof:null,log:[],ev:{},tab:'w',cat:'all',cal:{},chat:[],res:{},tf:{d:'',s:TD,n:'5',z:'Summer',p:'Leisure'}};
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n.startsWith('on'))e[n]=v;else if(v!==false&&v!=null)e.setAttribute(n==='class'?'class':n,v)}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??'')));return e};
+/* storage */
+const DB=new Promise((ok,no)=>{try{const r=indexedDB.open('su57w',1);r.onupgradeneeded=()=>{r.result.createObjectStore('items',{keyPath:'id'});r.result.createObjectStore('kv')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+const tx=async(s,m,f)=>{const d=await DB;return new Promise((ok,no)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+const kvGet=k=>tx('kv','readonly',s=>s.get(k)),kvSet=(k,v)=>tx('kv','readwrite',s=>s.put(v,k)),itAll=()=>tx('items','readonly',s=>s.getAll()),itPut=i=>tx('items','readwrite',s=>s.put(i)),itDel=id=>tx('items','readwrite',s=>s.delete(id));
+const save=async f=>{try{await f()}catch{if(!S.warn){S.warn=1;toast('Storage blocked: data will not be kept on this device.')}}};
+const toast=m=>{const t=h('div',{class:'toast'},m);document.body.append(t);setTimeout(()=>t.remove(),4000)};
+/* helpers */
+const cnt=(id,ym)=>S.log.filter(l=>l.id===id&&l.d.startsWith(ym)&&l.d<=TD).length;
+const byId=id=>S.items.find(i=>i.id===+id);
+const run=async(b,f)=>{const t=b.textContent;b.disabled=1;b.textContent='ANALYSING…';try{await f()}catch(e){toast(e.code==='not_granted'?'AI permission was declined.':e.code==='rate_limited'?'AI is busy, try again in a minute.':'Error: '+(e.message||e.code||e))}b.disabled=0;b.textContent=t};
+const modal=(...k)=>{const o=h('div',{class:'ov',onclick:e=>{if(e.target===o)o.remove()}},h('div',{class:'pn md'},...k));document.body.append(o);return o};
+const thumbs=ids=>h('div',{class:'ths'},(ids||[]).map(byId).filter(Boolean).map(i=>h('div',{class:'th',title:i.name},h('img',{src:i.img}),h('small',{},i.cat||''))));
+/* images */
+const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u});
+function bgCut(x,w,H){const d=x.getImageData(0,0,w,H),p=d.data;let s=[0,0,0],n=0;
+for(let i=0;i<w;i++)for(const j of[i,(H-1)*w+i]){s[0]+=p[j*4];s[1]+=p[j*4+1];s[2]+=p[j*4+2];n++}
+const m=s.map(v=>v/n),vis=new Uint8Array(w*H),st=[];
+const add=i=>{if(vis[i])return;const o=i*4;if(Math.hypot(p[o]-m[0],p[o+1]-m[1],p[o+2]-m[2])<58){vis[i]=1;st.push(i)}};
+for(let i=0;i<w;i++){add(i);add((H-1)*w+i)}for(let j=0;j<H;j++){add(j*w);add(j*w+w-1)}
+let c=0;while(st.length){const i=st.pop();c++;const xx=i%w;if(xx>0)add(i-1);if(xx<w-1)add(i+1);if(i>=w)add(i-w);if(i<w*(H-1))add(i+w)}
+if(c>w*H*.92)return;for(let i=0;i<vis.length;i++)if(vis[i])p[i*4+3]=0;x.putImageData(d,0,0)}
+async function prep(file,cut){const i=await loadImg(file),k=Math.min(1,480/Math.max(i.width,i.height)),w=Math.round(i.width*k),H=Math.round(i.height*k);
+const c=h('canvas',{width:w,height:H}),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,w,H);
+const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(cut)bgCut(x,w,H);return{blob,url:c.toDataURL('image/webp',.85),color:domColor(x,w,H)}}
+const PAL={black:[20,20,20],white:[240,240,240],grey:[128,128,128],navy:[25,35,80],blue:[40,90,200],'light blue':[140,180,230],red:[190,30,40],maroon:[110,20,35],green:[40,130,60],olive:[110,110,50],yellow:[235,210,50],orange:[230,120,30],pink:[235,140,170],purple:[110,60,150],brown:[110,70,40],beige:[215,195,160],cream:[240,230,200],khaki:[170,150,100],teal:[30,130,130]};
+function domColor(x,w,H){const p=x.getImageData(0,0,w,H).data;let r=0,g=0,b=0,n=0;for(let i=0;i<p.length;i+=16){if(p[i+3]<128)continue;r+=p[i];g+=p[i+1];b+=p[i+2];n++}if(!n)return'';r/=n;g/=n;b/=n;let best='',d=1e9;for(const[k,v]of Object.entries(PAL)){const e=(v[0]-r)**2+(v[1]-g)**2+(v[2]-b)**2;if(e<d){d=e;best=k}}return best}
+const KW={hoodies:/hood|sweatshirt/i,jackets:/jacket|coat|blazer/i,jeans:/jean|denim/i,pants:/pant|trouser|chino|jogger|short/i,shirts:/shirt|tee|polo|kurta/i,shoes:/shoe|sneaker|boot|sandal/i,belts:/belt/i,'eye glasses':/glass|spec|shade/i};
+const guess=n=>Object.keys(KW).find(k=>KW[k].test(n))||null;
+const WARM={hoodies:3,jackets:3,shirts:1,pants:2,jeans:2,shoes:2,belts:1,'eye glasses':1};
+async function addItem(m){const id=S.seq=(S.seq||0)+1,it={id,...m};S.items.push(it);await save(async()=>{await itPut(it);await kvSet('seq',S.seq)})}
+async function splitModal(f){const im=await loadImg(f),v={a:12,s:50,e:92,x:15},cv=[h('canvas'),h('canvas')],cat=['shirts','jeans'];
+const draw=()=>{const W=im.width,H=im.height,x0=v.x/100*W,w=Math.max(10,W-2*x0);[[v.a,v.s],[v.s,v.e]].forEach(([p,q],n)=>{const y=p/100*H,hh=Math.max(10,(q-p)/100*H),k=Math.min(1,480/Math.max(w,hh)),c=cv[n];c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(hh*k));c.getContext('2d',{willReadFrequently:true}).drawImage(im,x0,y,w,hh,0,0,c.width,c.height)})};
+const sl=(k,l)=>h('label',{class:'fl'},l,h('input',{type:'range',min:0,max:100,value:v[k],oninput:e=>{v[k]=+e.target.value;draw()}}));
+const o=modal(h('h3',{},'SPLIT OUTFIT PHOTO'),h('p',{class:'m'},'Free, runs on your device. Slide until the top and bottom crops look right.'),h('div',{class:'row'},cv),sl('a','Top starts'),sl('s','Top / bottom split'),sl('e','Bottom ends'),sl('x','Trim sides'),
+h('div',{class:'row'},cat.map((c,n)=>h('select',{style:'flex:1',onchange:e=>cat[n]=e.target.value},CATS.map(x=>h('option',{selected:x===c},x))))),
+h('button',{class:'b pri',onclick:async()=>{for(let n=0;n<2;n++){const c=cv[n];await addItem({img:c.toDataURL('image/webp',.85),cat:cat[n],name:cat[n]+' (from outfit)',color:domColor(c.getContext('2d'),c.width,c.height),style:'casual',warmth:WARM[cat[n]]||2})}o.remove();R()}},'ADD BOTH'));draw()}
+async function addFiles(fs){const room=200-S.items.length;if(fs.length>room){toast('Only '+room+' of 200 slots left.');fs=fs.slice(0,room)}
+const cut=S.cut!==false;let n=0;for(const f of fs){n++;const P=$('#prog');if(P)P.textContent='Processing '+n+'/'+fs.length+'…';
+try{const{blob,url,color}=await prep(f,cut);let m={color};m.category=CATS.includes(S.up)?S.up:guess(f.name);m.warmth=WARM[m.category];
+const id=S.seq=(S.seq||0)+1,it={id,img:url,cat:CATS.includes(m.category)?m.category:null,name:m.name||f.name.replace(/\.\w+$/,''),color:m.color||color||'',style:m.style||'casual',warmth:+m.warmth||2};
+S.items.push(it);await save(async()=>{await itPut(it);await kvSet('seq',S.seq)});R()}catch(e){toast('Could not read '+f.name)}}R()}
+/* wardrobe */
+const card=i=>h('div',{class:'card',onclick:()=>itemModal(i)},h('div',{class:'im'},h('img',{src:i.img,alt:i.name})),h('div',{class:'nm'},i.name),h('span',{class:'bd'},'×'+cnt(i.id,YM)));
+function vW(){const f=S.cat,hit=c=>S.items.filter(i=>c==='all'||(c==='unsorted'?!i.cat:i.cat===c)),list=hit(f);
+return h('div',{},h('div',{class:'pn row'},h('label',{class:'fl',style:'margin:0;flex:1;min-width:200px'},'Upload into',h('select',{onchange:e=>S.up=e.target.value},[['','Unsorted (free, sort later)'],...CATS.map(c=>[c,c])].map(([v,l])=>h('option',{value:v,selected:v===(S.up||'')},l)))),h('label',{class:'b pri'},'+ UPLOAD',h('input',{type:'file',accept:'image/*',multiple:1,hidden:1,onchange:e=>{const a=[...e.target.files];e.target.value='';addFiles(a)}})),
+h('label',{class:'row m'},h('input',{type:'checkbox',style:'width:auto',checked:S.cut!==false,onchange:e=>S.cut=e.target.checked}),'Remove background'),h('label',{class:'b'},'+ FULL OUTFIT (SPLIT)',h('input',{type:'file',accept:'image/*',hidden:1,onchange:e=>{const f=e.target.files[0];e.target.value='';if(f)splitModal(f)}})),h('span',{id:'prog',class:'m'})),h('p',{class:'m',style:'font-size:13px;margin:4px 0'},'Everything runs on your device. Nothing you upload is sent anywhere.'),
+h('div',{class:'chips'},['all',...CATS,'unsorted'].map(c=>h('button',{class:'chip'+(c===f?' on':''),onclick:()=>{S.cat=c;R()}},c.toUpperCase()+' '+hit(c).length))),
+list.length?h('div',{class:'grid'},list.map(card)):h('p',{class:'m'},'Nothing here yet. Pick a category above, then upload: free, no AI. Badge = wears this month.'))}
+function itemModal(i){const o=modal(h('img',{src:i.img,class:'big'}),h('h3',{},i.name),h('p',{class:'m'},[i.color,i.style,'warmth '+i.warmth].filter(Boolean).join(' · ')),
+h('p',{},'Worn this month: ',h('b',{},cnt(i.id,YM)),' · all time: ',h('b',{},S.log.filter(l=>l.id===i.id&&l.d<=TD).length)),
+h('select',{onchange:async e=>{i.cat=e.target.value||null;await save(()=>itPut(i));R()}},[''].concat(CATS).map(c=>h('option',{value:c,selected:c===(i.cat||'')},c||'unsorted'))),
+lab('Colour',selOpt(col(i),['',...Object.keys(PAL)],async v=>{i.color=v;await save(()=>itPut(i))})),lab('Style',selOpt(i.style||'casual',STY,async v=>{i.style=v;await save(()=>itPut(i))})),h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'b pri',onclick:async()=>{S.log.push({id:i.id,d:TD});await save(()=>kvSet('log',S.log));o.remove();R()}},'WORE TODAY'),
+h('button',{class:'b dng',onclick:async e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='TAP AGAIN TO DELETE';return}S.items=S.items.filter(x=>x!==i);await save(()=>itDel(i.id));o.remove();R()}},'DELETE')))}
+/* calendar */
+const NEU=['black','white','grey','navy','beige','cream','khaki','brown'],STY=['casual','formal','sporty','ethnic','party'];
+const SKINC={Fair:['navy','maroon','olive','teal','pink','purple'],Light:['navy','teal','maroon','green','blue','purple'],Wheatish:['navy','maroon','olive','teal','white','cream','brown'],'Medium / tan':['white','cream','olive','orange','teal','maroon','navy'],Brown:['white','cream','yellow','orange','teal','pink','navy'],Dark:['white','cream','yellow','orange','pink','light blue','red','teal']};
+const AUTO=['mild','warm','hot','hot','hot','warm','warm','warm','warm','rainy','rainy','mild'],WX=['auto','hot','warm','mild','cool','cold','rainy'],TW={hot:1,warm:1.5,mild:2,cool:2.5,cold:3,rainy:2};
+const SW={Summer:'hot',Monsoon:'rainy',Winter:'cold',Spring:'warm',Autumn:'cool'},PO={Leisure:'casual',Business:'formal','Trek / adventure':'sporty','Wedding / family':'ethnic'};
+const selOpt=(v,o,f)=>h('select',{onchange:e=>f(e.target.value)},o.map(x=>h('option',{selected:x===v},x))),lab=(l,e)=>h('label',{class:'fl'},l,e);
+const col=i=>Object.keys(PAL).find(k=>(i.color||'').toLowerCase().includes(k))||'';
+const cc=(a,b)=>{if(!a||!b)return 0;if(a===b)return NEU.includes(a)?-1:2;const x=NEU.includes(a),y=NEU.includes(b);if(x&&y)return[a,b].sort().join()==='black,navy'?-5:8;return x||y?10:-8};
+const occOf=t=>/wedding|festiv|temple|pooja|function|marriage|reception|diwali|pongal/i.test(t)?'ethnic':/office|interview|meeting|presentation|formal|conference/i.test(t)?'formal':/party|club|night|birthday|date|dinner/i.test(t)?'party':/gym|run|sport|trek|hike|match|workout/i.test(t)?'sporty':'casual';
+const wxOf=(w,d)=>!w||w==='auto'?AUTO[+d.slice(5,7)-1]:w;
+function build(occ,wx,d,cap,lim){const by=c=>S.items.filter(i=>c.includes(i.cat)),tw=TW[wx],ym=d.slice(0,7),ago=ymd(new Date(Date.now()-3*864e5)),rec=new Set(S.log.filter(l=>l.d>=ago&&l.d<=TD).map(l=>l.id)),sk=SKINC[(S.prof||{}).skin]||[];
+const is=(i,t)=>(i.style===occ?5:-2)+(sk.includes(col(i))?4:0)-Math.abs((i.warmth||2)-t)*3-cnt(i.id,ym)*1.5-(rec.has(i.id)?8:0);
+const best=(a,f)=>a.map(i=>[i,f(i)]).sort((p,q)=>q[1]-p[1])[0]||[null,0];
+const T=by(['shirts','hoodies']),B=by(['pants','jeans']),Sh=by(['shoes']),J=by(['jackets']),Be=by(['belts']),G=by(['eye glasses']),layer=tw>=2.5||wx==='rainy'||occ==='formal',list=[];
+for(const t of T)for(const b of B){let r=is(t,tw)+is(b,2)+cc(col(t),col(b));const[s,rs]=best(Sh,i=>is(i,2)+cc(col(i),col(b))/2),[j,rj]=layer?best(J,i=>is(i,tw)+cc(col(i),col(t))/2):[null,0],[be,rb]=best(Be,i=>cc(col(i),s?col(s):'')),[g,rg]=best(G,i=>is(i,2));
+r+=rs+(j?rj+3:0)+(be?rb/2:0)+(g?rg/2:0);list.push({r,items:[t,b,s,j,be,g].filter(Boolean),t,b,s})}
+list.sort((p,q)=>q.r-p.r);const out=[],u={};
+for(const o of list){if(out.length>=lim)break;const k=[o.t.id,o.b.id,o.s?o.s.id:0];if(k.some((x,n)=>(u[n+'_'+x]||0)>=cap[n]))continue;k.forEach((x,n)=>u[n+'_'+x]=(u[n+'_'+x]||0)+1);out.push(o)}
+return out.map((o,n)=>({name:'Look '+(n+1)+': '+o.t.name+' + '+o.b.name,ids:o.items.map(i=>i.id),score:Math.max(38,Math.min(98,Math.round(60+o.r*1.2))),why:[col(o.t)&&col(o.b)?col(o.t)+' with '+col(o.b)+(cc(col(o.t),col(o.b))>=8?' is a safe, clean pairing':' is a bolder pairing'):'',sk.includes(col(o.t))?col(o.t)+' suits your skin tone':'',cnt(o.t.id,ym)+cnt(o.b.id,ym)===0?'both pieces are unworn this month':''].filter(Boolean).join('; ')+'.'}))}
+function gen(occ,w,d){const wx=wxOf(w,d);let o=build(occ,wx,d,[2,2,3],10);if(o.length<10)o=build(occ,wx,d,[4,4,6],10);return{d,wx,occ,outfits:o}}
+const outfits=r=>!r.outfits.length?h('p',{class:'m'},'Upload at least one top (shirt/hoodie) and one bottom (pants/jeans) first.'):h('div',{},h('div',{class:'pn m'},'Occasion: '+r.occ+' · Weather used: '+r.wx+' (estimated from the month; change it above)'),r.outfits.map(o=>h('div',{class:'pn'},h('div',{class:'row sb'},h('b',{},o.name),h('span',{class:'sc'},o.score+'/100')),h('div',{class:'bar'},h('i',{style:'width:'+o.score+'%'})),thumbs(o.ids),h('p',{class:'m'},o.why),h('button',{class:'b',onclick:async e=>{o.ids.forEach(id=>S.log.push({id,d:r.d}));await save(()=>kvSet('log',S.log));e.target.textContent='LOGGED ✓'}},'LOG WEAR ON '+r.d))));
+function vC(){const c=S.cal,d=new Date(c.y,c.m,1),dim=new Date(c.y,c.m+1,0).getDate(),cells=[],sel=c.sel;
+for(let i=0;i<d.getDay();i++)cells.push(h('div'));
+for(let n=1;n<=dim;n++){const k=c.y+'-'+String(c.m+1).padStart(2,'0')+'-'+String(n).padStart(2,'0');cells.push(h('button',{class:'day'+(k===sel?' on':'')+(k===TD?' td':''),onclick:()=>{c.sel=k;R()}},n,S.ev[k]?h('i'):''))}
+const nav=v=>()=>{c.m+=v;if(c.m<0){c.m=11;c.y--}if(c.m>11){c.m=0;c.y++}R()};
+return h('div',{},h('div',{class:'pn'},h('div',{class:'row sb'},h('button',{class:'b',onclick:nav(-1)},'‹'),h('b',{class:'hd2'},d.toLocaleString('en',{month:'long',year:'numeric'}).toUpperCase()),h('button',{class:'b',onclick:nav(1)},'›')),
+h('div',{class:'cal'},'SMTWTFS'.split('').map(x=>h('div',{class:'m c'},x)),cells)),
+h('div',{class:'pn'},h('h3',{},sel),h('input',{placeholder:'e.g. Movie date with friends',value:S.ev[sel]||'',oninput:e=>S.ev[sel]=e.target.value}),lab('Occasion (auto reads your event text)',selOpt(S.cx.o,['auto',...STY],v=>S.cx.o=v)),lab('Weather',selOpt(S.cx.w,WX,v=>S.cx.w=v)),
+h('div',{class:'row'},h('button',{class:'b',onclick:async()=>{await save(()=>kvSet('ev',S.ev));R()}},'SAVE EVENT'),h('button',{class:'b pri',onclick:async()=>{await save(()=>kvSet('ev',S.ev));S.res.c=gen(S.cx.o==='auto'?occOf(S.ev[sel]||''):S.cx.o,S.cx.w,sel);R()}},'STYLE ME: 10 LOOKS'))),
+S.res.c&&S.res.c.d===sel?outfits(S.res.c):'')}
+function vA(){const t=S.td;return h('div',{},h('div',{class:'pn'},h('h3',{},'WHAT TO WEAR TODAY'),lab('Occasion',selOpt(t.o,STY,v=>t.o=v)),lab('Weather',selOpt(t.w,WX,v=>t.w=v)),h('button',{class:'b pri',onclick:()=>{const r=gen(t.o,t.w,TD);r.outfits=r.outfits.slice(0,5);S.res.a=r;R()}},'SHOW LOOKS')),S.res.a?outfits(S.res.a):'')}
+function plan(){const t=S.tf,n=Math.max(1,+t.n||1),wx=SW[t.z],occ=PO[t.p],L=build(occ,wx,t.s||TD,[99,99,99],9999);if(!L.length)return toast('Upload tops and bottoms first.');
+const U=cs=>[...new Set(L.flatMap(o=>o.ids).filter(id=>cs.includes(byId(id).cat)))],pk=[...U(['shirts','hoodies']).slice(0,Math.min(8,Math.ceil(n*.8))),...U(['pants','jeans']).slice(0,Math.min(4,Math.ceil(n/3)+1)),...U(['shoes']).slice(0,2),...U(['jackets']).slice(0,1),...U(['belts']).slice(0,1),...U(['eye glasses']).slice(0,1)],miss=[],has=c=>S.items.some(i=>i.cat===c);
+if(['cold','cool','rainy'].includes(wx)&&!has('jackets'))miss.push(wx==='rainy'?'A rain jacket':'A warm jacket');if(!has('shoes'))miss.push('Comfortable shoes');if(occ==='formal'&&!S.items.some(i=>i.style==='formal'))miss.push('Formal shirt and trousers');
+S.res.t={pk,miss,wx,n};R()}
+function vT(){const r=S.res.t,F=(k,l,t,o)=>h('label',{class:'fl'},l,o?selOpt(S.tf[k],o,v=>S.tf[k]=v):h('input',{type:t||'text',value:S.tf[k],oninput:e=>S.tf[k]=e.target.value}));
+return h('div',{},h('div',{class:'pn'},h('h3',{},'TRIP PACKING'),F('d','Destination'),F('s','Day of travel','date'),F('n','Number of days','number'),F('z','Season',0,Object.keys(SW)),F('p','Purpose',0,Object.keys(PO)),h('button',{class:'b pri',onclick:plan},'PLAN MY PACKING')),
+r?h('div',{class:'pn'},h('h3',{},'PACK '+r.pk.length+' PIECES'),h('p',{class:'m'},'Weather assumed from the season: '+r.wx+'. No live forecast is available here.'),thumbs(r.pk),h('ul',{},r.pk.map(id=>h('li',{},byId(id).name+' ('+byId(id).cat+')'))),r.miss.length?h('div',{},h('b',{},'Not in your wardrobe'),h('ul',{},r.miss.map(x=>h('li',{},x)))):'',r.n>6?h('p',{class:'m'},'Long trip: plan one laundry round and re-wear bottoms.'):''):'')}
+function judge(c){const own=S.items.filter(i=>i.cat===c.cat),dup=c.color?own.filter(i=>col(i)===c.color):[],top=['shirts','hoodies','jackets'].includes(c.cat),mate=S.items.filter(i=>top?['pants','jeans'].includes(i.cat):['shirts','hoodies'].includes(i.cat)),pairs=['shoes','belts','eye glasses'].includes(c.cat)?[]:mate.filter(i=>cc(c.color,col(i))>=8),sk=(SKINC[(S.prof||{}).skin]||[]).includes(c.color);
+let s=55+Math.min(22,pairs.length*3)-dup.length*18+(own.length<3?15:0)-(own.length>=15?12:0)+(sk?6:0)+(NEU.includes(c.color)?4:0);s=Math.max(10,Math.min(97,Math.round(s)));
+const why=['You own '+own.length+' '+c.cat+'.',dup.length?dup.length+' already '+(dup.length>1?'are ':'is ')+c.color+': near-duplicate.':'No colour clash with what you own in this category.',pairs.length?'It pairs cleanly with '+pairs.length+' of your '+mate.length+' matching pieces.':'Few clean pairings with your current pieces.',sk?'The colour suits your skin tone.':''].filter(Boolean);
+return{s,v:s>=70?'BUY':s>=50?'MAYBE':'SKIP',why,pairs:pairs.slice(0,6).map(i=>i.id),dup:dup.slice(0,4).map(i=>i.id)}}
+function vB(){const c=S.cand,r=S.res.b;return h('div',{},h('div',{class:'pn'},h('h3',{},'BUY CHECK'),h('p',{class:'m'},'Free and offline: compares the piece with what you already own.'),
+h('label',{class:'b pri'},'+ UPLOAD ITEM',h('input',{type:'file',accept:'image/*',hidden:1,onchange:async e=>{const f=e.target.files[0];if(!f)return;const p=await prep(f,true);S.cand={img:p.url,cat:guess(f.name)||'shirts',color:p.color,style:'casual'};S.res.b=null;R()}})),
+c?h('div',{},h('img',{src:c.img,class:'big'}),lab('Category',selOpt(c.cat,CATS,v=>c.cat=v)),lab('Main colour',selOpt(c.color,['',...Object.keys(PAL)],v=>c.color=v)),lab('Style',selOpt(c.style,STY,v=>c.style=v)),h('button',{class:'b pri',onclick:()=>{S.res.b=judge(c);R()}},'SHOULD I BUY?')):''),
+r?h('div',{class:'pn'},h('div',{class:'vd',style:'color:'+(r.v==='BUY'?'var(--g)':r.v==='MAYBE'?'var(--a)':'var(--r)')},r.v+' · '+r.s+'/100'),h('ul',{},r.why.map(x=>h('li',{},x))),r.pairs.length?h('div',{},h('b',{class:'m'},'Would pair with'),thumbs(r.pairs)):'',r.dup.length?h('div',{},h('b',{class:'m'},'Similar you own'),thumbs(r.dup)):'',
+h('button',{class:'b',onclick:async()=>{await addItem({img:c.img,cat:c.cat,name:c.cat+' (new)',color:c.color,style:c.style,warmth:WARM[c.cat]||2});S.cand=null;S.res.b=null;S.tab='w';R()}},'I BOUGHT IT: ADD TO WARDROBE')):'')}
+/* profile + shell */
+function profModal(){const p=S.prof||{},F=(k,l,o)=>h('label',{class:'fl'},l,o?h('select',{id:'p_'+k},o.map(x=>h('option',{selected:x===p[k]},x))):h('input',{id:'p_'+k,value:p[k]||(k==='city'?'Tiruppur, Tamil Nadu':'')}));
+const o=modal(h('h3',{},'PILOT PROFILE'),F('skin','Skin tone',['Fair','Light','Wheatish','Medium / tan','Brown','Dark']),F('ht','Height (cm)'),F('build','Body type',['Slim','Athletic','Average','Broad','Heavy']),F('hair','Hair type',['Short straight','Short curly','Wavy','Long','Bald / shaved']),F('city','Home city'),
+h('button',{class:'b pri',onclick:async()=>{S.prof={};for(const k of['skin','ht','build','hair','city'])S.prof[k]=$('#p_'+k).value.trim();await save(()=>kvSet('prof',S.prof));try{localStorage.setItem('prof',JSON.stringify(S.prof))}catch{}o.remove();R()}},'SAVE PROFILE'))}
+const TABS=[['w','WARDROBE',vW],['c','CALENDAR',vC],['a','TODAY',vA],['t','TRIP PACK',vT],['b','BUY CHECK',vB]];
+function R(){const f=document.activeElement;$('#tabs').replaceChildren(...TABS.map(([k,l])=>h('button',{class:'tab'+(k===S.tab?' on':''),onclick:()=>{S.tab=k;R()}},l)));
+$('#app').replaceChildren(TABS.find(t=>t[0]===S.tab)[2]());$('#cnt').textContent=S.items.length;const c=$('.chat');if(c)c.scrollTop=1e6}
+$('#pf').onclick=profModal;
+$('#bk').onclick=()=>{const o=modal(h('h3',{},'BACKUP / MOVE TO ANOTHER DEVICE'),h('p',{class:'m'},'Export saves everything into one file. Import it on your other device. Import replaces what is already on that device.'),
+h('div',{class:'row'},h('button',{class:'b pri',onclick:()=>{const d={v:1,items:S.items,prof:S.prof,log:S.log,ev:S.ev,seq:S.seq},u=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'})),a=h('a',{href:u,download:'wardrobe-backup-'+TD+'.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)}},'EXPORT'),
+h('label',{class:'b'},'IMPORT',h('input',{type:'file',accept:'.json,application/json',hidden:1,onchange:async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.items))throw 0;for(const i of S.items)await save(()=>itDel(i.id));S.items=d.items;S.prof=d.prof||S.prof;S.log=d.log||[];S.ev=d.ev||{};S.seq=d.seq||Math.max(0,...S.items.map(i=>i.id));for(const i of S.items)await save(()=>itPut(i));await save(async()=>{await kvSet('prof',S.prof);await kvSet('log',S.log);await kvSet('ev',S.ev);await kvSet('seq',S.seq)});o.remove();R();toast('Restored '+S.items.length+' items.')}catch{toast('That file is not a wardrobe backup.')}}}))))};
+(async()=>{try{S.items=(await itAll()).sort((a,b)=>a.id-b.id);S.prof=await kvGet('prof')||null;S.log=await kvGet('log')||[];S.ev=await kvGet('ev')||{};S.seq=await kvGet('seq')||Math.max(0,...S.items.map(i=>i.id))}catch(e){toast('Storage unavailable: nothing will be saved.')}
+if(!S.prof){try{S.prof=JSON.parse(localStorage.getItem('prof'))}catch{}}S.td={o:'casual',w:'auto'};S.cx={o:'auto',w:'auto'};const n=new Date();S.cal={y:n.getFullYear(),m:n.getMonth(),sel:TD};R();if(!S.prof)profModal();try{navigator.storage?.persist?.()}catch{}})();
+</script></body></html>
